@@ -48,23 +48,7 @@ DevFind was designed to bridge the gap between traditional relational issue trac
 
 ---
 
-## 5. Application Showcase
-
-### Dashboard & Health Overview
-*System health telemetry, collection counters, and component defect distribution.*
-![DevFind Dashboard](docs/assets/dashboard.png)
-
-### Issue Management & CRUD
-*Multi-parameter filtering, status triage, and defect metadata management.*
-![DevFind Issue Management](docs/assets/issue_management.png)
-
-### Duplicate Finder & Triage Workflow
-*Semantic candidate identification with configurable distance slider and review actions.*
-![DevFind Duplicate Finder](docs/assets/duplicate_finder.png)
-
----
-
-## 6. System Architecture
+## 5. System Architecture
 
 ```mermaid
 flowchart TD
@@ -126,7 +110,7 @@ flowchart TD
 
 ---
 
-## 7. Technology Stack & Design Rationale
+## 6. Technology Stack & Design Rationale
 
 | Component | Technology | Rationale |
 |---|---|---|
@@ -139,7 +123,7 @@ flowchart TD
 
 ---
 
-## 8. Repository Directory Structure
+## 9. Repository Directory Structure
 
 ```
 DevFind/
@@ -204,7 +188,7 @@ DevFind/
 
 ---
 
-## 9. Installation & Quickstart
+## 10. Installation & Quickstart
 
 ### Prerequisites
 - Python 3.10+
@@ -231,7 +215,7 @@ For complete setup instructions, see [docs/installation.md](docs/installation.md
 
 ---
 
-## 10. Running the Application
+## 11. Running the Application
 
 Launch the Streamlit web dashboard:
 ```bash
@@ -245,7 +229,7 @@ Open `http://localhost:8501` in your browser.
 
 ---
 
-## 11. Weaviate Database Collections & Schema
+## 12. Weaviate Database Collections & Schema
 
 DevFind automatically initializes two collections via `ensure_startup_collections()` in `src/db/schema.py`:
 
@@ -259,7 +243,7 @@ DevFind automatically initializes two collections via `ensure_startup_collection
 
 ---
 
-## 12. Retrieval Mechanisms Deep-Dive
+## 13. Retrieval Mechanisms Deep-Dive
 
 ### Semantic Vector Search
 Calculates the **Cosine Distance** between the query embedding and stored issue vectors:
@@ -279,7 +263,7 @@ $$\text{Score}_{\text{hybrid}} = \alpha \cdot \text{Score}_{\text{dense}} + (1 -
 
 ---
 
-## 13. Retrieval-Augmented Generation (RAG) Pipeline
+## 14. Retrieval-Augmented Generation (RAG) Pipeline
 
 The Knowledge Assistant (`src/rag.py`) allows developers to query debugging knowledge with strict factual grounding:
 1. **Parallel Vector Retrieval:** Queries `DevFindIssue` for historical resolutions and `DevFindKnowledge` for architectural guides.
@@ -289,7 +273,7 @@ The Knowledge Assistant (`src/rag.py`) allows developers to query debugging know
 
 ---
 
-## 14. GitHub Integration
+## 15. GitHub Integration
 
 DevFind synchronizes live GitHub issues via `src/github_integration.py`:
 - **Deterministic Keying:** Generates stable UUIDv5 identifiers from repository name and issue number (`uuid5(NAMESPACE_URL, "github://owner/repo/issues/123")`), guaranteeing idempotency across recurring syncs.
@@ -298,7 +282,7 @@ DevFind synchronizes live GitHub issues via `src/github_integration.py`:
 
 ---
 
-## 15. Evaluation Methodology & Metrics
+## 16. Evaluation Methodology & Metrics
 
 DevFind includes a standardized evaluation suite (`src/evaluation.py`):
 
@@ -315,7 +299,7 @@ Output results are exported to `results/eval_results.csv` and `results/eval_resu
 
 ---
 
-## 16. Testing Instructions
+## 17. Testing Instructions
 
 The test suite contains 158 tests covering CRUD operations, search mechanics, GitHub synchronization, RAG logic, and data normalization:
 
@@ -334,7 +318,7 @@ CI automatically executes all non-live tests across Python 3.10, 3.11, and 3.12 
 
 ---
 
-## 17. Limitations
+## 18. Limitations
 
 - **Synthetic Evaluation Set:** The bundled evaluation dataset contains 30 labeled queries and 82 issues; while effective for comparative analysis between search algorithms, production calibration requires larger organization-specific corpora.
 - **Vectorizer Dependency:** Requires a Weaviate cluster with the `text2vec_weaviate` or compatible vectorizer module enabled.
@@ -342,7 +326,7 @@ CI automatically executes all non-live tests across Python 3.10, 3.11, and 3.12 
 
 ---
 
-## 18. Future Roadmap
+## 19. Future Roadmap
 
 - [ ] Support for local ONNX/HuggingFace client-side vectorizers as alternatives to cloud vectorizers.
 - [ ] Automated Slack / Microsoft Teams webhook integration for real-time duplicate alerts.
@@ -351,19 +335,19 @@ CI automatically executes all non-live tests across Python 3.10, 3.11, and 3.12 
 
 ---
 
-## 19. Contributing
+## 20. Contributing
 
 We welcome community contributions! Please review our [Contributing Guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) before submitting a pull request.
 
 ---
 
-## 20. License
+## 21. License
 
 This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for complete details.
 
 ---
 
-## 21. Author & Acknowledgments
+## 22. Author & Acknowledgments
 
 - **Author:** [aadiur](https://github.com/aadiur)
 - **Contact:** `aadiur710@gmail.com`
